@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Freelance Editor | Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+section{
+padding:20px 20px;
+}
+
+section + section{
+margin-top:40px;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:#0f172a;
+color:white;
+}
+
+body{
+background:#0f172a;
+color:white;
+padding-top:80px;
+}
+
+/* NAVBAR */
+
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 60px;
+background:#020617;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+z-index:1000;
+}
+
+/* NAVBAR MENU HORIZONTAL ALIGN */
+
+nav ul{
+list-style:none;
+display:flex;
+flex-direction:row;
+align-items:center;
+gap:30px;
+}
+
+nav ul li{
+display:inline-block;
+}
+
+nav a{
+text-decoration:none;
+color:white;
+font-size:15px;
+transition:0.3s;
+}
+
+nav a:hover{
+color:#38bdf8;
+}
+/* HERO SECTION WITH BACKGROUND IMAGE */
+
+.hero{
+height:90vh;
+background:url("https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d") no-repeat center/cover;
+display:flex;
+justify-content:center;
+align-items:center;
+position:relative;
+text-align:center;
+}
+
+.hero::before{
+content:"";
+position:absolute;
+top:100;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.6);
+}
+.hero .btn{
+margin-top:24px;
+}
+.hero-content{
+position:relative;
+z-index:1;
+color:white;
+max-width:700px;
+}
+
+.hero h1{
+font-size:50px;
+}
+
+.hero span{
+
+color:#38bdf8;
+}
+
+.hero p{
+margin-top:10px;
+}
+/* SERVICES */
+
+.services{
+display:flex;
+justify-content:space-around;
+flex-wrap:wrap;
+}
+
+.card{
+background:#1e293b;
+padding:20px;
+margin:10px;
+width:150px;
+text-align:center;
+}
+
+/* PORTFOLIO */
+
+.portfolio{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+}
+
+.portfolio img{
+width:300px;
+margin:10px;
+}
+
+/* CONTACT */
+
+input,textarea{
+width:100%;
+padding:10px;
+margin-top:10px;
+border:none;
+}
+
+footer{
+text-align:center;
+padding:20px;
+background:#020617;
+}
+
+/* CENTER ALIGN ALL SECTION CONTENT */
+
+.container{
+max-width:1100px;
+margin:auto;
+text-align:center;
+}
+
+/* SERVICES UI IMPROVEMENT */
+
+.services{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:30px;
+margin-top:40px;
+}
+
+.service-card{
+background:rgba(255,255,255,0.05);
+backdrop-filter:blur(10px);
+padding:30px 20px;
+border-radius:15px;
+transition:0.3s;
+border:1px solid rgba(255,255,255,0.1);
+}
+
+.service-card:hover{
+transform:translateY(-10px);
+border:1px solid #38bdf8;
+box-shadow:0 0 20px rgba(56,189,248,0.4);
+}
+
+.icon{
+font-size:40px;
+margin-bottom:10px;
+}
+
+.service-card h3{
+margin-bottom:10px;
+}
+
+.service-card p{
+font-size:14px;
+color:#cbd5f5;
+}
+
+/* SERVICES CENTER */
+
+.services{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:20px;
+}
+
+/* PORTFOLIO CENTER */
+
+.portfolio{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:20px;
+}
+
+/* PORTFOLIO UI */
+/* HORIZONTAL PORTFOLIO */
+
+.portfolio-wrapper{
+position:relative;
+display:flex;
+align-items:center;
+}
+
+.portfolio-scroll{
+display:flex;
+overflow-x:auto;
+scroll-behavior:smooth;
+gap:20px;
+padding:20px;
+scrollbar-width:none;
+}
+
+.portfolio-scroll::-webkit-scrollbar{
+display:none;
+}
+
+.portfolio-card{
+min-width:300px;
+height:200px;
+overflow:hidden;
+border-radius:15px;
+flex-shrink:0;
+}
+
+.portfolio-card img{
+width:100%;
+height:100%;
+object-fit:cover;
+transition:0.4s;
+}
+
+.portfolio-card:hover img{
+transform:scale(1.1);
+}
+
+/* PORTFOLIO SCROLL ANIMATION */
+
+.portfolio-card{
+opacity:0;
+transform:translateY(50px);
+transition:0.6s ease;
+}
+
+.portfolio-card.show{
+opacity:1;
+transform:translateY(0);
+}
+
+/* DRAG CURSOR */
+
+.portfolio-scroll{
+cursor:grab;
+}
+
+.portfolio-scroll.active{
+cursor:grabbing;
+}
+
+
+
+/* PREMIUM CTA BUTTON */
+
+.hero .btn{
+font-size:18px;
+padding:14px 40px;
+}
+
+.btn{
+position:relative;
+padding:12px 35px;
+border:none;
+border-radius:10px;
+background:linear-gradient(45deg,#38bdf8,#0ea5e9);
+color:white;
+font-size:15px;
+cursor:pointer;
+overflow:hidden;
+transition:0.3s;
+box-shadow:0 5px 15px rgba(56,189,248,0.3);
+}
+
+/* HOVER LIFT */
+
+.btn:hover{
+transform:translateY(-3px);
+box-shadow:0 8px 25px rgba(56,189,248,0.6);
+}
+
+/* CLICK EFFECT */
+
+.btn:active{
+transform:scale(0.95);
+}
+
+/* SHINE ANIMATION */
+
+.btn::before{
+content:"";
+position:absolute;
+top:0;
+left:-100%;
+width:100%;
+height:100%;
+background:linear-gradient(120deg,transparent,rgba(255,255,255,0.5),transparent);
+transition:0.5s;
+}
+
+.btn:hover::before{
+left:100%;
+}
+
+/* CONTACT FORM CENTER */
+
+.btn{
+margin-top:24px;
+}
+form{
+
+max-width:450px;
+border-radius:10px;
+margin:auto;
+}
+
+
+
+/* CONTACT INPUT UI */
+
+input, textarea{
+width:100%;
+padding:14px 20px;
+margin-top:15px;
+border-radius:10px;
+border:1px solid rgba(255,255,255,0.1);
+background:rgba(255,255,255,0.05);
+color:white;
+font-size:14px;
+outline:none;
+transition:0.3s;
+backdrop-filter:blur(5px);
+}
+
+/* PLACEHOLDER */
+
+input::placeholder,
+textarea::placeholder{
+color:#94a3b8;
+}
+
+/* FOCUS EFFECT */
+
+input:focus,
+textarea:focus{
+border:1px solid #38bdf8;
+box-shadow:0 0 10px rgba(56,189,248,0.4);
+background:rgba(255,255,255,0.08);
+}
+.form-btn{
+display:flex;
+justify-content:flex-end;
+margin-top:10px;
+}
+</style>
+</head>
+
+
+<body>
+
+<nav>
+<h2>Editor.</h2>
+<ul>
+<li><a href="#about">About</a></li>
+<li><a href="#services">Services</a></li>
+<li><a href="#portfolio">Portfolio</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
+
+<div class="hero">
+<div class="hero-content">
+<h1>I'm a <span>Freelance Video Editor</span></h1>
+<p>I turn raw footage into storytelling visuals</p>
+<button class="btn">Hire Me</button>
+</div>
+</div>
+
+<section id="about">
+<div class="container">
+<h2>About Me</h2>
+<p>I am a freelance editor specializing in cinematic video editing, social media reels, YouTube videos, and commercial projects.</p>
+</div>
+
+</section>
+<section id="services">
+<div class="container">
+<h2>My Services</h2>
+
+<div class="services">
+
+<div class="service-card">
+<div class="icon">🎬</div>
+<h3>YouTube Editing</h3>
+<p>Professional long-form editing for YouTube content with storytelling flow.</p>
+</div>
+
+<div class="service-card">
+<div class="icon">📱</div>
+<h3>Reel Editing</h3>
+<p>Engaging short-form content optimized for Instagram & TikTok.</p>
+</div>
+
+<div class="service-card">
+<div class="icon">🎨</div>
+<h3>Color Grading</h3>
+<p>Cinematic color correction and grading for professional look.</p>
+</div>
+
+<div class="service-card">
+<div class="icon">✨</div>
+<h3>Motion Graphics</h3>
+<p>Smooth transitions, titles and animations for visual impact.</p>
+</div>
+
+
+</section>
+
+</div>
+<section id="portfolio">
+<div class="container">
+<h2>My Work</h2>
+
+<div class="portfolio-wrapper">
+
+
+<div class="portfolio-scroll" id="portfolioScroll">
+
+<div class="portfolio-card">
+<img src="https://images.unsplash.com/photo-1492724441997-5dc865305da7">
+</div>
+
+<div class="portfolio-card">
+<img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32">
+</div>
+
+<div class="portfolio-card">
+<img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d">
+</div>
+
+<div class="portfolio-card">
+<img src="https://images.unsplash.com/photo-1526948128573-703ee1aeb6fa">
+</div>
+
+<div class="portfolio-card">
+<img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085">
+</div>
+
+<div class="portfolio-card">
+<img src="https://images.unsplash.com/photo-1485846234645-a62644f84728">
+</div>
+
+
+</div>
+</section>
+
+
+<section id="contact">
+
+<div class="container">
+<h2>Contact Me</h2>
+<form>
+<input type="text" placeholder="Your Name">
+<input type="email" placeholder="Email">
+<textarea rows="5" placeholder="Message"></textarea>
+
+<div class="form-btn">
+<button class="btn">Send</button>
+</div>
+
+</form>
+</div>
+</section>
+
+
+<footer>
+<p>© 2026 Freelance Editor</p>
+</footer>
+
+<script>
+function scrollPortfolio(direction){
+const container = document.getElementById("portfolioScroll");
+const scrollAmount = 320;
+container.scrollBy({
+left: direction * scrollAmount,
+behavior:"smooth"
+});
+}
+</script>
+
+<script>
+
+const cards = document.querySelectorAll(".portfolio-card");
+
+const observer = new IntersectionObserver(entries => {
+entries.forEach((entry,index) => {
+if(entry.isIntersecting){
+setTimeout(()=>{
+entry.target.classList.add("show");
+}, index * 200);
+}
+});
+},{
+threshold:0.3
+});
+
+cards.forEach(card => {
+observer.observe(card);
+});
+
+</script>
+
+<script>
+
+const slider = document.querySelector(".portfolio-scroll");
+
+let isDown = false;
+let startX;
+let scrollLeft;
+
+slider.addEventListener("mousedown", (e)=>{
+isDown = true;
+slider.classList.add("active");
+startX = e.pageX - slider.offsetLeft;
+scrollLeft = slider.scrollLeft;
+});
+
+slider.addEventListener("mouseleave", ()=>{
+isDown = false;
+slider.classList.remove("active");
+});
+
+slider.addEventListener("mouseup", ()=>{
+isDown = false;
+slider.classList.remove("active");
+});
+
+slider.addEventListener("mousemove", (e)=>{
+if(!isDown) return;
+e.preventDefault();
+const x = e.pageX - slider.offsetLeft;
+const walk = (x - startX) * 2;
+slider.scrollLeft = scrollLeft - walk;
+});
+
+/* TOUCH SUPPORT */
+
+slider.addEventListener("touchstart", (e)=>{
+startX = e.touches[0].pageX;
+scrollLeft = slider.scrollLeft;
+});
+
+slider.addEventListener("touchmove", (e)=>{
+const x = e.touches[0].pageX;
+const walk = (x - startX) * 2;
+slider.scrollLeft = scrollLeft - walk;
+});
+
+</script>
+
+</body>
+</html>
